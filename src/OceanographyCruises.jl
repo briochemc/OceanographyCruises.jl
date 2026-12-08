@@ -255,7 +255,7 @@ for f in (:maximum, :minimum)
         Applies `$($f)` recursively.
         """
         $f(ts::Transects) = $f($f(t) for t in ts.transects)
-        $f(t::Transect) = $f($f(pro) for pro in t.profiles)
+        $f(t::Transect) = $f($f(pro) for pro in t.profiles if !isempty(pro))
         $f(pro::DepthProfile) = $f(pro.values)
         export $f
     end
